@@ -1,0 +1,15 @@
+/* Barra superior y encabezado */
+.bar { background: var(--vino); color: #F6E9EA; text-align: center; font-size: .85rem; padding: .55rem 1rem; }
+.top { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .86); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--linea); }
+.top__in { display: flex; align-items: center; gap: 2.5rem; min-height: 72px; }
+.logo { font-stretch: 125%; font-weight: 700; font-size: 1.5rem; letter-spacing: -0.04em; text-decoration: none; }
+.nav { display: flex; gap: 2rem; margin-inline: auto; }
+.nav a { text-decoration: none; font-size: .95rem; color: var(--tinta-2); padding: .4rem 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease), color .2s; }
+.nav a:hover { color: var(--tinta); background-size: 100% 1px; }
+.list-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 .9rem 0 .8rem; border-radius: 999px; border: 1px solid var(--linea); background: var(--blanco); font-size: .95rem; }
+.list-btn:hover { border-color: var(--tinta); }
+.list-btn svg { width: 20px; height: 20px; }
+.list-btn__count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--tinta); color: var(--blanco); font-size: .75rem; font-weight: 600; }
+.list-btn.is-bump .list-btn__count { animation: bump .45s var(--ease); background: var(--vino); }
+@keyframes bump { 40% { transform: scale(1.35); } }
+

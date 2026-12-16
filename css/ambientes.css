@@ -1,0 +1,28 @@
+/* Encabezados de sección */
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: 2.25rem; }
+.sec-head p { color: var(--gris); }
+
+/* Ambientes */
+.rooms-sec { padding: clamp(3rem, 6vw, 5rem) 0; background: var(--piedra); }
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 230px; gap: 1rem; }
+.tile {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  border-radius: var(--r-md); overflow: hidden; padding: 1.25rem 1.4rem; text-align: left;
+  border: 0; background: var(--blanco); color: var(--tinta);
+}
+.tile:nth-child(1) { grid-column: span 2; grid-row: span 2; background: #E3D9CC; }
+.tile:nth-child(2) { grid-column: span 2; background: #DCE0DD; }
+.tile:nth-child(3) { background: #EADFD9; }
+.tile:nth-child(4) { background: var(--blanco); }
+.tile:nth-child(5) { grid-column: span 2; background: #E4E4E1; }
+.tile:nth-child(6) { grid-column: span 2; background: #E9E1D6; }
+.tile__art { position: absolute; inset: 0 0 3.5rem; display: grid; place-items: center; padding: 1rem; transition: transform .6s var(--ease); }
+.tile__art svg { width: auto; height: 100%; max-width: 92%; }
+.tile:nth-child(1) .tile__art svg { height: 100%; }
+.tile:hover .tile__art { transform: scale(1.04); }
+.tile:nth-child(2) .tile__art, .tile:nth-child(5) .tile__art, .tile:nth-child(6) .tile__art { inset: 0 0 0 40%; padding: .5rem; }
+.tile:nth-child(2) .tile__art svg, .tile:nth-child(5) .tile__art svg, .tile:nth-child(6) .tile__art svg { height: 110%; }
+.tile:nth-child(3) .tile__art svg, .tile:nth-child(4) .tile__art svg { height: 115%; }
+.tile__name { position: relative; font-stretch: 112%; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; }
+.tile__n { position: relative; font-size: .85rem; color: var(--gris); }
+
