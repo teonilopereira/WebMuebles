@@ -4,179 +4,219 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Morada · Muebles y electrodomésticos</title>
-  <meta name="claude:search" content="Sitio de una tienda de muebles y electrodomésticos con un living ilustrado interactivo, catálogo filtrable por ambiente y una lista de consulta. Tonos petróleo, salvia y madera.">
-  <meta name="description" content="Muebles y electrodomésticos para equipar tu casa: living, dormitorio, cocina y lavadero. Envíos, cuotas y garantía oficial.">
+  <meta name="claude:search" content="Sitio de una tienda de muebles y electrodomésticos: un living iluminado con productos marcados, colecciones por ambiente, catálogo filtrable con fichas de estudio y una lista de consulta. Blanco, tinta y un rojo vino, con tipografía grotesca expandida.">
+  <meta name="description" content="Muebles de diseño y electrodomésticos de marcas oficiales. Envío y armado en CABA y GBA, hasta 12 cuotas.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#catalogo">Ir al catálogo</a>
 
+  <!-- Degradés y sombras que comparten todas las ilustraciones -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="blur-sombra" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="blur-suave" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+      <linearGradient id="g-tela" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9BBA8"/><stop offset="1" stop-color="#A8977F"/></linearGradient>
+      <linearGradient id="g-tela-osc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B3A38C"/><stop offset="1" stop-color="#8E7D66"/></linearGradient>
+      <radialGradient id="g-almohadon" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#DCD0BF"/><stop offset="1" stop-color="#B09F87"/></radialGradient>
+      <linearGradient id="g-terciopelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A2E3A"/><stop offset="1" stop-color="#4E1A24"/></linearGradient>
+      <radialGradient id="g-terciopelo-luz" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#9A4452"/><stop offset="1" stop-color="#5B1F2B"/></radialGradient>
+      <linearGradient id="g-roble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C89B6D"/><stop offset="1" stop-color="#9C7048"/></linearGradient>
+      <linearGradient id="g-nogal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E4A2F"/><stop offset="1" stop-color="#4A301E"/></linearGradient>
+      <linearGradient id="g-acero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9BDC0"/><stop offset=".35" stop-color="#ECEEEF"/><stop offset=".6" stop-color="#D3D7D9"/><stop offset="1" stop-color="#A6ABAE"/></linearGradient>
+      <linearGradient id="g-blanco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E6E7E6"/><stop offset=".4" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCDDDC"/></linearGradient>
+      <linearGradient id="g-negro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3A3C"/><stop offset="1" stop-color="#121214"/></linearGradient>
+      <linearGradient id="g-pantalla" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3440"/><stop offset=".55" stop-color="#151A21"/><stop offset="1" stop-color="#0C0F13"/></linearGradient>
+      <radialGradient id="g-vidrio" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5E6A73"/><stop offset=".7" stop-color="#1E2429"/><stop offset="1" stop-color="#101417"/></radialGradient>
+      <radialGradient id="g-luz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7B8" stop-opacity=".95"/><stop offset="1" stop-color="#FFE7B8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="g-lino" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EEDF"/><stop offset="1" stop-color="#E2D3B8"/></linearGradient>
+      <linearGradient id="g-sabana" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E2DE"/></linearGradient>
+    </defs>
+  </svg>
+
+  <div class="bar">Envío y armado sin cargo en CABA y GBA en compras desde $&nbsp;900.000</div>
+
   <header class="top">
-    <div class="wrap top__inner">
-      <a class="logo" href="#" aria-label="Morada, inicio">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34V17L20 6l14 11v17H24V24h-8v10z"/></svg>
-        <span>Morada</span>
-      </a>
+    <div class="wrap top__in">
+      <a class="logo" href="#" aria-label="Morada, inicio">Morada</a>
       <nav class="nav" aria-label="Principal">
         <a href="#catalogo" data-jump="mueble">Muebles</a>
         <a href="#catalogo" data-jump="electro">Electrodomésticos</a>
+        <a href="#ambientes">Ambientes</a>
         <a href="#como-comprar">Cómo comprar</a>
-        <a href="#contacto">Contacto</a>
       </nav>
       <button class="list-btn" type="button" aria-controls="lista" aria-expanded="false">
-        Mi lista <span class="list-btn__count" aria-live="polite">0</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Mi lista</span>
+        <span class="list-btn__count" aria-live="polite">0</span>
       </button>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="wrap hero__inner">
-        <div class="hero__copy">
-          <h1>Todo lo que tu casa necesita, en un solo lugar.</h1>
-          <p class="hero__lead">Muebles para cada ambiente y electrodomésticos de marcas oficiales. Armá tu lista, consultanos y coordinamos la entrega.</p>
+      <div class="hero__copy wrap">
+        <h1>Equipá tu casa completa</h1>
+        <div class="hero__side">
+          <p>Muebles de diseño y electrodomésticos de marcas oficiales. Envío y armado en CABA y GBA, hasta 12 cuotas.</p>
           <div class="hero__actions">
-            <a class="btn btn--solid" href="#catalogo">Ver catálogo</a>
-            <a class="btn btn--line" href="#como-comprar">Cómo comprar</a>
+            <a class="btn btn--ink" href="#catalogo">Ver catálogo</a>
+            <a class="btn btn--ghost" href="#ambientes">Recorrer ambientes</a>
           </div>
-          <p class="hero__hint">Tocá los puntos del ambiente para ver cada producto.</p>
         </div>
+      </div>
 
-        <figure class="room" aria-label="Living y cocina equipados con productos del catálogo">
-          <svg class="room__art" viewBox="0 0 640 480" aria-hidden="true">
-            <!-- paredes -->
-            <rect width="640" height="480" fill="#DCE5E1"/>
-            <rect x="420" width="220" height="360" fill="#CFDAD6"/>
-            <g fill="#C3D0CB">
-              <rect x="430" y="150" width="200" height="2"/><rect x="430" y="180" width="200" height="2"/>
-              <rect x="430" y="210" width="200" height="2"/><rect x="430" y="240" width="200" height="2"/>
-            </g>
-            <!-- ventana -->
-            <rect x="60" y="50" width="170" height="150" rx="4" fill="#F4F8F6" stroke="#0F3D3E" stroke-width="6"/>
-            <path d="M145 50v150M60 125h170" stroke="#0F3D3E" stroke-width="4"/>
-            <!-- piso -->
-            <rect y="360" width="640" height="120" fill="#B9875A"/>
-            <g stroke="#A97A4F" stroke-width="2"><path d="M0 395h640M0 435h640M120 360v35M320 395v40M520 360v35M220 435v45M460 435v45"/></g>
-            <!-- alfombra -->
-            <ellipse cx="200" cy="420" rx="170" ry="34" fill="#E8EEEB"/>
-            <!-- lámpara -->
-            <path d="M300 230v170" stroke="#0F3D3E" stroke-width="5"/>
-            <ellipse cx="300" cy="402" rx="26" ry="6" fill="#0F3D3E"/>
-            <path d="M270 232h60l-12-46h-36z" fill="#F2DDB0"/>
-            <!-- sillón -->
-            <g>
-              <rect x="40" y="290" width="230" height="70" rx="14" fill="#5E8C86"/>
-              <rect x="56" y="250" width="198" height="62" rx="16" fill="#6F9D97"/>
-              <rect x="28" y="276" width="34" height="84" rx="12" fill="#4E7C76"/>
-              <rect x="248" y="276" width="34" height="84" rx="12" fill="#4E7C76"/>
-              <rect x="74" y="300" width="80" height="22" rx="8" fill="#7FAEA7"/>
-              <rect x="158" y="300" width="80" height="22" rx="8" fill="#7FAEA7"/>
-              <path d="M48 360l-4 16M262 360l4 16" stroke="#0F3D3E" stroke-width="6" stroke-linecap="round"/>
-            </g>
-            <!-- mesa ratona -->
-            <rect x="130" y="386" width="140" height="12" rx="4" fill="#8A5E37"/>
-            <path d="M146 398v22M254 398v22" stroke="#8A5E37" stroke-width="6"/>
-            <!-- rack + tv -->
-            <rect x="320" y="318" width="90" height="42" rx="3" fill="#8A5E37"/>
-            <rect x="326" y="324" width="36" height="30" rx="2" fill="#A2734A"/>
-            <rect x="368" y="324" width="36" height="30" rx="2" fill="#A2734A"/>
-            <rect x="314" y="226" width="104" height="66" rx="4" fill="#0F3D3E"/>
-            <rect x="320" y="232" width="92" height="54" rx="2" fill="#2E6668"/>
-            <path d="M366 292v26" stroke="#0F3D3E" stroke-width="5"/>
-            <!-- heladera -->
-            <rect x="540" y="130" width="84" height="230" rx="8" fill="#F4F8F6" stroke="#8D9A9B" stroke-width="3"/>
-            <path d="M540 210h84" stroke="#8D9A9B" stroke-width="3"/>
-            <path d="M552 150v40M552 226v60" stroke="#0F3D3E" stroke-width="5" stroke-linecap="round"/>
-            <!-- mesada + horno -->
-            <rect x="430" y="270" width="104" height="90" fill="#F4F8F6" stroke="#8D9A9B" stroke-width="3"/>
-            <rect x="426" y="262" width="112" height="10" fill="#0F3D3E"/>
-            <rect x="442" y="292" width="80" height="50" rx="4" fill="#2E6668"/>
-            <path d="M448 284h68" stroke="#8D9A9B" stroke-width="4" stroke-linecap="round"/>
-            <!-- microondas -->
-            <rect x="444" y="212" width="78" height="46" rx="5" fill="#E8EEEB" stroke="#8D9A9B" stroke-width="3"/>
-            <rect x="451" y="219" width="46" height="32" rx="3" fill="#2E6668"/>
-            <g fill="#0F3D3E"><circle cx="510" cy="226" r="3"/><circle cx="510" cy="238" r="3"/></g>
-            <!-- planta -->
-            <path d="M24 248c-8-30 6-46 20-56-2 18 2 34 6 48M44 246c2-26 18-38 34-42-8 14-14 28-18 42" fill="#4E7C76"/>
-          </svg>
-
-          <button class="spot" type="button" style="left:24%;top:58%" data-product="sofa-tres-cuerpos" aria-label="Ver sofá de tres cuerpos"></button>
-          <button class="spot" type="button" style="left:47%;top:44%" data-product="lampara-de-pie" aria-label="Ver lámpara de pie"></button>
-          <button class="spot" type="button" style="left:57%;top:53%" data-product="smart-tv-55" aria-label="Ver Smart TV de 55 pulgadas"></button>
-          <button class="spot" type="button" style="left:75%;top:49%" data-product="microondas-25" aria-label="Ver microondas"></button>
-          <button class="spot" type="button" style="left:91%;top:40%" data-product="heladera-no-frost" aria-label="Ver heladera No Frost"></button>
-
-          <div class="peek" role="dialog" aria-live="polite" hidden>
-            <button class="peek__close" type="button" aria-label="Cerrar">×</button>
+      <figure class="scene" aria-label="Living con sofá, butaca, lámpara y mesa ratona del catálogo">
+        <svg class="scene__art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="h-pared" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFE9E1"/><stop offset="1" stop-color="#D9CFC2"/></linearGradient>
+            <linearGradient id="h-piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B88A5E"/><stop offset="1" stop-color="#8F6440"/></linearGradient>
+            <linearGradient id="h-haz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4DE" stop-opacity=".85"/><stop offset="1" stop-color="#FFF4DE" stop-opacity="0"/></linearGradient>
+            <linearGradient id="h-alfombra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9E2D6"/><stop offset="1" stop-color="#D8CDBC"/></linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="url(#h-pared)"/>
+          <rect x="120" y="70" width="380" height="520" fill="#F7F3EC"/>
+          <rect x="120" y="70" width="380" height="520" fill="none" stroke="#2A2622" stroke-width="10"/>
+          <path d="M310 70v520M120 330h380" stroke="#2A2622" stroke-width="6"/>
+          <polygon points="120,590 500,590 900,900 360,900" fill="url(#h-haz)" opacity=".7"/>
+          <rect x="1010" y="150" width="220" height="280" fill="#F4EFE7" stroke="#2A2622" stroke-width="6"/>
+          <circle cx="1120" cy="260" r="62" fill="#5B1F2B"/>
+          <rect x="1050" y="330" width="140" height="56" fill="#C89B6D"/>
+          <rect y="640" width="1600" height="260" fill="url(#h-piso)"/>
+          <g stroke="#7E5636" stroke-opacity=".35" stroke-width="2"><path d="M0 700h1600M0 770h1600M0 850h1600"/><path d="M200 640v60M640 700v70M1080 640v60M420 770v80M900 770v80M1380 700v70"/></g>
+          <ellipse cx="760" cy="790" rx="560" ry="90" fill="url(#h-alfombra)"/>
+          <ellipse cx="760" cy="700" rx="430" ry="30" fill="#2A1C10" opacity=".35" filter="url(#blur-suave)"/>
+          <g>
+            <rect x="360" y="520" width="800" height="150" rx="34" fill="url(#g-tela-osc)"/>
+            <rect x="410" y="400" width="700" height="170" rx="46" fill="url(#g-tela)"/>
+            <rect x="440" y="420" width="320" height="140" rx="40" fill="url(#g-almohadon)"/>
+            <rect x="760" y="420" width="320" height="140" rx="40" fill="url(#g-almohadon)"/>
+            <rect x="420" y="560" width="340" height="66" rx="26" fill="url(#g-almohadon)"/>
+            <rect x="760" y="560" width="340" height="66" rx="26" fill="url(#g-almohadon)"/>
+            <rect x="330" y="470" width="110" height="200" rx="40" fill="url(#g-tela)"/>
+            <rect x="1080" y="470" width="110" height="200" rx="40" fill="url(#g-tela)"/>
+            <rect x="470" y="440" width="110" height="90" rx="30" fill="url(#g-terciopelo-luz)" transform="rotate(-8 525 485)"/>
+            <path d="M390 668l-8 26M1130 668l8 26" stroke="#2A2622" stroke-width="12" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="760" cy="782" rx="190" ry="34" fill="#2A1C10" opacity=".3" filter="url(#blur-sombra)"/>
+          <ellipse cx="760" cy="720" rx="200" ry="36" fill="url(#g-nogal)"/>
+          <ellipse cx="760" cy="712" rx="200" ry="36" fill="url(#g-roble)"/>
+          <path d="M630 730v48M890 730v48M760 744v40" stroke="#4A301E" stroke-width="12" stroke-linecap="round"/>
+          <rect x="700" y="676" width="70" height="20" rx="4" fill="#F4EFE7"/>
+          <ellipse cx="830" cy="696" rx="26" ry="8" fill="#5B1F2B"/>
+          <ellipse cx="1360" cy="752" rx="150" ry="22" fill="#2A1C10" opacity=".35" filter="url(#blur-sombra)"/>
+          <g>
+            <rect x="1240" y="610" width="240" height="110" rx="30" fill="url(#g-terciopelo)"/>
+            <path d="M1250 620c0-120 60-190 110-190s110 70 110 190z" fill="url(#g-terciopelo-luz)"/>
+            <rect x="1262" y="620" width="196" height="54" rx="22" fill="url(#g-terciopelo-luz)"/>
+            <path d="M1262 718l-14 36M1458 718l14 36" stroke="#2A2622" stroke-width="10" stroke-linecap="round"/>
+          </g>
+          <circle cx="1550" cy="330" r="180" fill="url(#g-luz)"/>
+          <path d="M1550 340v400" stroke="#2A2622" stroke-width="8"/>
+          <ellipse cx="1550" cy="744" rx="44" ry="10" fill="#2A2622"/>
+          <path d="M1490 345h120l-26-110h-68z" fill="url(#g-lino)"/>
+          <path d="M210 700h90l-12 110h-66z" fill="#2A2622"/>
+          <g fill="#4F6B4A"><path d="M255 700c-40-60-70-150-30-230 10 90 30 150 40 230z"/><path d="M255 700c30-80 90-140 160-150-60 50-100 100-150 150z"/><path d="M255 700c-60-30-120-90-130-170 50 60 100 110 140 160z"/></g>
+          <g fill="#6B8A63"><path d="M258 700c10-80 0-170-40-250 60 70 70 160 46 250z"/></g>
+        </svg>
+        <button class="spot" type="button" data-x="700" data-y="470" data-product="sofa-lagos" aria-label="Ver sofá Lagos"><span>Sofá Lagos</span></button>
+        <button class="spot" type="button" data-x="1360" data-y="560" data-product="butaca-delta" aria-label="Ver butaca Delta"><span>Butaca Delta</span></button>
+        <button class="spot" type="button" data-x="1550" data-y="300" data-product="lampara-arco" aria-label="Ver lámpara Arco"><span>Lámpara Arco</span></button>
+        <button class="spot" type="button" data-x="760" data-y="706" data-product="mesa-ratona-isla" aria-label="Ver mesa ratona Isla"><span>Mesa ratona Isla</span></button>
+        <div class="peek" role="dialog" aria-label="Producto" hidden>
+          <div class="peek__art"></div>
+          <div>
             <p class="peek__name"></p>
             <p class="peek__price"></p>
-            <button class="peek__go" type="button">Ver en el catálogo</button>
+            <button class="peek__go" type="button">Ver ficha</button>
           </div>
-        </figure>
-      </div>
+          <button class="peek__close" type="button" aria-label="Cerrar">×</button>
+        </div>
+      </figure>
+
     </section>
 
-    <section class="perks" aria-label="Beneficios">
-      <div class="wrap perks__inner">
-        <p><strong>Envío a domicilio</strong> en CABA y GBA, con subida a tu piso.</p>
-        <p><strong>Hasta 12 cuotas</strong> con tarjetas bancarias.</p>
-        <p><strong>Garantía oficial</strong> en todos los electrodomésticos.</p>
+    <section class="rooms-sec" id="ambientes">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Comprá por ambiente</h2>
+          <p>Todo lo que va en cada espacio, junto.</p>
+        </div>
+        <div class="bento"></div>
       </div>
     </section>
 
     <section class="catalog" id="catalogo">
       <div class="wrap">
-        <div class="catalog__head">
+        <div class="sec-head">
           <h2>Catálogo</h2>
+          <p class="catalog__count" aria-live="polite"></p>
+        </div>
+        <div class="filters">
           <div class="seg" role="group" aria-label="Tipo de producto">
             <button type="button" class="seg__btn is-on" data-kind="todo" aria-pressed="true">Todo</button>
             <button type="button" class="seg__btn" data-kind="mueble" aria-pressed="false">Muebles</button>
-            <button type="button" class="seg__btn" data-kind="electro" aria-pressed="false">Electrodomésticos</button>
+            <button type="button" class="seg__btn" data-kind="electro" aria-pressed="false">Electro</button>
           </div>
+          <div class="chips" role="group" aria-label="Ambiente"></div>
+          <label class="sort">Ordenar
+            <select id="orden">
+              <option value="destacados">Destacados</option>
+              <option value="menor">Menor precio</option>
+              <option value="mayor">Mayor precio</option>
+            </select>
+          </label>
         </div>
-
-        <div class="rooms" role="group" aria-label="Ambiente">
-          <button type="button" class="chip is-on" data-room="todos" aria-pressed="true">Todos los ambientes</button>
-          <button type="button" class="chip" data-room="living" aria-pressed="false">Living</button>
-          <button type="button" class="chip" data-room="comedor" aria-pressed="false">Comedor</button>
-          <button type="button" class="chip" data-room="dormitorio" aria-pressed="false">Dormitorio</button>
-          <button type="button" class="chip" data-room="cocina" aria-pressed="false">Cocina</button>
-          <button type="button" class="chip" data-room="lavadero" aria-pressed="false">Lavadero</button>
-          <button type="button" class="chip" data-room="clima" aria-pressed="false">Climatización</button>
-        </div>
-
-        <p class="catalog__count" aria-live="polite"></p>
         <ul class="grid" role="list"></ul>
-        <p class="catalog__note">Precios de referencia en pesos argentinos, sujetos a cambios. Consultá stock y medidas antes de comprar.</p>
+        <p class="note">Precios de referencia en pesos argentinos, sujetos a cambios. Consultá stock, colores y medidas antes de comprar.</p>
+      </div>
+    </section>
+
+    <section class="electro">
+      <div class="wrap electro__in">
+        <div class="electro__copy">
+          <h2>Electrodomésticos con garantía oficial</h2>
+          <p>Heladeras, lavarropas, cocinas y aires de marcas con service en todo el país. Te lo llevamos, lo instalamos y nos llevamos el viejo.</p>
+          <ul class="electro__list">
+            <li>Instalación de aire acondicionado incluida</li>
+            <li>Retiro de tu electrodoméstico usado</li>
+            <li>Factura A o B</li>
+          </ul>
+          <a class="btn btn--light" href="#catalogo" data-jump="electro">Ver electrodomésticos</a>
+        </div>
+        <div class="electro__art" aria-hidden="true"></div>
       </div>
     </section>
 
     <section class="how" id="como-comprar">
-      <div class="wrap how__inner">
-        <h2>Cómo comprar</h2>
+      <div class="wrap">
+        <div class="sec-head"><h2>Cómo comprar</h2></div>
         <ol class="steps">
-          <li><h3>Armá tu lista</h3><p>Sumá los productos que te interesan con el botón “Agregar a mi lista”.</p></li>
+          <li><h3>Armá tu lista</h3><p>Sumá los productos que te interesan desde el catálogo o desde el living.</p></li>
           <li><h3>Mandanos la consulta</h3><p>Te confirmamos stock, colores, medidas y el precio final con envío.</p></li>
-          <li><h3>Coordinamos la entrega</h3><p>Elegís el día y te lo llevamos. Los muebles grandes van armados o con armado incluido.</p></li>
+          <li><h3>Recibilo en tu casa</h3><p>Elegís el día. Los muebles llegan armados y los electro, instalados.</p></li>
         </ol>
       </div>
     </section>
 
     <section class="contact" id="contacto">
-      <div class="wrap contact__inner">
+      <div class="wrap contact__in">
         <div>
           <h2>Visitá el showroom</h2>
-          <p>Av. Siempreviva 742, Buenos Aires.<br>Lunes a viernes de 10 a 19 h, sábados de 10 a 14 h.</p>
-          <p class="contact__small">Dirección y horarios de ejemplo: reemplazalos por los de tu local.</p>
+          <p class="contact__addr">Av. Siempreviva 742, Buenos Aires<br>Lunes a viernes de 10 a 19 h, sábados de 10 a 14 h</p>
+          <p class="contact__small">Dirección y horarios de ejemplo.</p>
         </div>
         <form class="form" novalidate>
-          <label>Tu nombre <input name="nombre" autocomplete="name" required></label>
-          <label>Email o teléfono <input name="contacto" autocomplete="email" required></label>
-          <label>¿Qué estás buscando? <textarea name="mensaje" rows="3"></textarea></label>
-          <button class="btn btn--solid" type="submit">Enviar consulta</button>
+          <label for="f-nombre">Tu nombre</label>
+          <input id="f-nombre" name="nombre" autocomplete="name" required>
+          <label for="f-contacto">Email o teléfono</label>
+          <input id="f-contacto" name="contacto" autocomplete="email" required>
+          <label for="f-mensaje">¿Qué estás buscando?</label>
+          <textarea id="f-mensaje" name="mensaje" rows="3"></textarea>
+          <button class="btn btn--ink" type="submit">Enviar consulta</button>
           <p class="form__msg" role="status"></p>
         </form>
       </div>
@@ -184,9 +224,14 @@
   </main>
 
   <footer class="foot">
-    <div class="wrap foot__inner">
-      <span>© <span id="year"></span> Morada. Muebles y electrodomésticos.</span>
-      <a href="#">Volver arriba</a>
+    <div class="wrap">
+      <div class="foot__cols">
+        <div><h3>Tienda</h3><a href="#catalogo" data-jump="mueble">Muebles</a><a href="#catalogo" data-jump="electro">Electrodomésticos</a><a href="#ambientes">Ambientes</a></div>
+        <div><h3>Ayuda</h3><a href="#como-comprar">Cómo comprar</a><a href="#contacto">Contacto</a></div>
+        <div><h3>Showroom</h3><p>Av. Siempreviva 742<br>Buenos Aires</p></div>
+      </div>
+      <p class="foot__mark" aria-hidden="true">Morada</p>
+      <p class="foot__legal">© <span id="year"></span> Morada. Muebles y electrodomésticos.</p>
     </div>
   </footer>
 
@@ -197,10 +242,10 @@
         <button class="drawer__close" type="button" aria-label="Cerrar lista">×</button>
       </div>
       <ul class="drawer__items" role="list"></ul>
-      <p class="drawer__empty">Todavía no agregaste productos. Sumalos desde el catálogo.</p>
+      <p class="drawer__empty">Tu lista está vacía. Sumá productos desde el catálogo.</p>
       <div class="drawer__foot">
         <p class="drawer__total"></p>
-        <button class="btn btn--solid drawer__send" type="button">Copiar consulta</button>
+        <button class="btn btn--ink drawer__send" type="button">Copiar consulta</button>
         <p class="drawer__msg" role="status"></p>
       </div>
     </div>
