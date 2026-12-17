@@ -1,27 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-AR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Morada · Muebles y electrodomésticos</title>
-  <meta name="claude:search" content="Sitio de una tienda de muebles y electrodomésticos: un living iluminado con productos marcados, colecciones por ambiente, catálogo filtrable con fichas de estudio y una lista de consulta. Blanco, tinta y un rojo vino, con tipografía grotesca expandida.">
-  <meta name="description" content="Muebles de diseño y electrodomésticos de marcas oficiales. Envío y armado en CABA y GBA, hasta 12 cuotas.">
+  <meta name="claude:search" content="Morada tienda online de muebles, electrodomésticos y tecnología: catálogo, carrito y compra.">
+  <title>Morada · Muebles, electrodomésticos y tecnología</title>
+  <meta name="description" content="Tienda online de muebles, electrodomésticos y tecnología. Envío y armado en CABA y GBA, hasta 12 cuotas sin interés.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/encabezado.css">
-  <link rel="stylesheet" href="css/portada.css">
-  <link rel="stylesheet" href="css/ambientes.css">
+  <link rel="stylesheet" href="css/inicio.css">
   <link rel="stylesheet" href="css/catalogo.css">
-  <link rel="stylesheet" href="css/secciones.css">
-  <link rel="stylesheet" href="css/lista.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/producto.css">
+  <link rel="stylesheet" href="css/compra.css">
+  <link rel="stylesheet" href="css/cuenta.css">
+  <link rel="stylesheet" href="css/pie.css">
 </head>
 <body>
-  <a class="skip" href="#catalogo">Ir al catálogo</a>
-
-  <!-- Degradés y sombras que comparten todas las ilustraciones -->
+  <a class="skip" href="#vista">Saltar al contenido</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <filter id="blur-sombra" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
@@ -44,230 +42,118 @@
     </defs>
   </svg>
 
-  <div class="bar">Envío y armado sin cargo en CABA y GBA en compras desde $&nbsp;900.000</div>
+  <div class="promo-bar"><div class="wrap promo-bar__in">
+    <span>Envío gratis en CABA y GBA desde <b data-cfg="envio"></b></span>
+    <span class="promo-bar__sep">12 cuotas sin interés con bancos seleccionados</span>
+    <span class="promo-bar__sep">10% off pagando por transferencia</span>
+  </div></div>
 
-  <header class="top">
-    <div class="wrap top__in">
-      <a class="logo" href="#" aria-label="Morada, inicio">Morada</a>
-      <nav class="nav" aria-label="Principal">
-        <a href="#catalogo" data-jump="mueble">Muebles</a>
-        <a href="#catalogo" data-jump="electro">Electrodomésticos</a>
-        <a href="#ambientes">Ambientes</a>
-        <a href="#como-comprar">Cómo comprar</a>
-      </nav>
-      <button class="list-btn" type="button" aria-controls="lista" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-        <span>Mi lista</span>
-        <span class="list-btn__count" aria-live="polite">0</span>
-      </button>
+  <header class="header" id="arriba">
+    <div class="wrap header__top">
+      <button class="icon-btn header__menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"></button>
+      <a class="logo" href="#/" aria-label="Morada, ir al inicio">Morada</a>
+      <form class="search" role="search" autocomplete="off">
+        <label class="sr" for="q">Buscar productos</label>
+        <span class="search__icon" aria-hidden="true"></span>
+        <input id="q" name="q" type="search" placeholder="Buscá sofás, heladeras, notebooks…" aria-autocomplete="list" aria-controls="sugerencias">
+        <div class="search__sug" id="sugerencias" role="listbox" hidden></div>
+      </form>
+      <div class="header__acciones">
+        <a class="header__wa" data-wa href="#" target="_blank" rel="noopener"><span class="ico" data-ico="whatsapp"></span><span class="header__wa-txt"><small>Atención por WhatsApp</small><b data-cfg="telefono"></b></span></a>
+        <a class="icon-btn" href="#/cuenta" aria-label="Mi cuenta" data-ico="usuario"></a>
+        <a class="icon-btn" href="#/favoritos" aria-label="Favoritos"><span data-ico="corazon"></span><span class="badge" data-cuenta="favoritos" hidden></span></a>
+        <a class="icon-btn" href="#/carrito" aria-label="Carrito"><span data-ico="carrito"></span><span class="badge" data-cuenta="carrito" hidden></span></a>
+      </div>
     </div>
+    <nav class="nav" id="nav" aria-label="Categorías">
+      <div class="wrap nav__in">
+        <ul class="nav__list"></ul>
+      </div>
+    </nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero__copy wrap">
-        <h1>Equipá tu casa completa</h1>
-        <div class="hero__side">
-          <p>Muebles de diseño y electrodomésticos de marcas oficiales. Envío y armado en CABA y GBA, hasta 12 cuotas.</p>
-          <div class="hero__actions">
-            <a class="btn btn--ink" href="#catalogo">Ver catálogo</a>
-            <a class="btn btn--ghost" href="#ambientes">Recorrer ambientes</a>
-          </div>
-        </div>
-      </div>
+  <main id="vista" tabindex="-1"></main>
 
-      <figure class="scene" aria-label="Living con sofá, butaca, lámpara y mesa ratona del catálogo">
-        <svg class="scene__art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="h-pared" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFE9E1"/><stop offset="1" stop-color="#D9CFC2"/></linearGradient>
-            <linearGradient id="h-piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B88A5E"/><stop offset="1" stop-color="#8F6440"/></linearGradient>
-            <linearGradient id="h-haz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4DE" stop-opacity=".85"/><stop offset="1" stop-color="#FFF4DE" stop-opacity="0"/></linearGradient>
-            <linearGradient id="h-alfombra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9E2D6"/><stop offset="1" stop-color="#D8CDBC"/></linearGradient>
-          </defs>
-          <rect width="1600" height="900" fill="url(#h-pared)"/>
-          <rect x="120" y="70" width="380" height="520" fill="#F7F3EC"/>
-          <rect x="120" y="70" width="380" height="520" fill="none" stroke="#2A2622" stroke-width="10"/>
-          <path d="M310 70v520M120 330h380" stroke="#2A2622" stroke-width="6"/>
-          <polygon points="120,590 500,590 900,900 360,900" fill="url(#h-haz)" opacity=".7"/>
-          <rect x="1010" y="150" width="220" height="280" fill="#F4EFE7" stroke="#2A2622" stroke-width="6"/>
-          <circle cx="1120" cy="260" r="62" fill="#5B1F2B"/>
-          <rect x="1050" y="330" width="140" height="56" fill="#C89B6D"/>
-          <rect y="640" width="1600" height="260" fill="url(#h-piso)"/>
-          <g stroke="#7E5636" stroke-opacity=".35" stroke-width="2"><path d="M0 700h1600M0 770h1600M0 850h1600"/><path d="M200 640v60M640 700v70M1080 640v60M420 770v80M900 770v80M1380 700v70"/></g>
-          <ellipse cx="760" cy="790" rx="560" ry="90" fill="url(#h-alfombra)"/>
-          <ellipse cx="760" cy="700" rx="430" ry="30" fill="#2A1C10" opacity=".35" filter="url(#blur-suave)"/>
-          <g>
-            <rect x="360" y="520" width="800" height="150" rx="34" fill="url(#g-tela-osc)"/>
-            <rect x="410" y="400" width="700" height="170" rx="46" fill="url(#g-tela)"/>
-            <rect x="440" y="420" width="320" height="140" rx="40" fill="url(#g-almohadon)"/>
-            <rect x="760" y="420" width="320" height="140" rx="40" fill="url(#g-almohadon)"/>
-            <rect x="420" y="560" width="340" height="66" rx="26" fill="url(#g-almohadon)"/>
-            <rect x="760" y="560" width="340" height="66" rx="26" fill="url(#g-almohadon)"/>
-            <rect x="330" y="470" width="110" height="200" rx="40" fill="url(#g-tela)"/>
-            <rect x="1080" y="470" width="110" height="200" rx="40" fill="url(#g-tela)"/>
-            <rect x="470" y="440" width="110" height="90" rx="30" fill="url(#g-terciopelo-luz)" transform="rotate(-8 525 485)"/>
-            <path d="M390 668l-8 26M1130 668l8 26" stroke="#2A2622" stroke-width="12" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="760" cy="782" rx="190" ry="34" fill="#2A1C10" opacity=".3" filter="url(#blur-sombra)"/>
-          <ellipse cx="760" cy="720" rx="200" ry="36" fill="url(#g-nogal)"/>
-          <ellipse cx="760" cy="712" rx="200" ry="36" fill="url(#g-roble)"/>
-          <path d="M630 730v48M890 730v48M760 744v40" stroke="#4A301E" stroke-width="12" stroke-linecap="round"/>
-          <rect x="700" y="676" width="70" height="20" rx="4" fill="#F4EFE7"/>
-          <ellipse cx="830" cy="696" rx="26" ry="8" fill="#5B1F2B"/>
-          <ellipse cx="1360" cy="752" rx="150" ry="22" fill="#2A1C10" opacity=".35" filter="url(#blur-sombra)"/>
-          <g>
-            <rect x="1240" y="610" width="240" height="110" rx="30" fill="url(#g-terciopelo)"/>
-            <path d="M1250 620c0-120 60-190 110-190s110 70 110 190z" fill="url(#g-terciopelo-luz)"/>
-            <rect x="1262" y="620" width="196" height="54" rx="22" fill="url(#g-terciopelo-luz)"/>
-            <path d="M1262 718l-14 36M1458 718l14 36" stroke="#2A2622" stroke-width="10" stroke-linecap="round"/>
-          </g>
-          <circle cx="1550" cy="330" r="180" fill="url(#g-luz)"/>
-          <path d="M1550 340v400" stroke="#2A2622" stroke-width="8"/>
-          <ellipse cx="1550" cy="744" rx="44" ry="10" fill="#2A2622"/>
-          <path d="M1490 345h120l-26-110h-68z" fill="url(#g-lino)"/>
-          <path d="M210 700h90l-12 110h-66z" fill="#2A2622"/>
-          <g fill="#4F6B4A"><path d="M255 700c-40-60-70-150-30-230 10 90 30 150 40 230z"/><path d="M255 700c30-80 90-140 160-150-60 50-100 100-150 150z"/><path d="M255 700c-60-30-120-90-130-170 50 60 100 110 140 160z"/></g>
-          <g fill="#6B8A63"><path d="M258 700c10-80 0-170-40-250 60 70 70 160 46 250z"/></g>
-        </svg>
-        <button class="spot" type="button" data-x="700" data-y="470" data-product="sofa-lagos" aria-label="Ver sofá Lagos"><span>Sofá Lagos</span></button>
-        <button class="spot" type="button" data-x="1360" data-y="560" data-product="butaca-delta" aria-label="Ver butaca Delta"><span>Butaca Delta</span></button>
-        <button class="spot" type="button" data-x="1550" data-y="300" data-product="lampara-arco" aria-label="Ver lámpara Arco"><span>Lámpara Arco</span></button>
-        <button class="spot" type="button" data-x="760" data-y="706" data-product="mesa-ratona-isla" aria-label="Ver mesa ratona Isla"><span>Mesa ratona Isla</span></button>
-        <div class="peek" role="dialog" aria-label="Producto" hidden>
-          <div class="peek__art"></div>
-          <div>
-            <p class="peek__name"></p>
-            <p class="peek__price"></p>
-            <button class="peek__go" type="button">Ver ficha</button>
-          </div>
-          <button class="peek__close" type="button" aria-label="Cerrar">×</button>
-        </div>
-      </figure>
-
-    </section>
-
-    <section class="rooms-sec" id="ambientes">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Comprá por ambiente</h2>
-          <p>Todo lo que va en cada espacio, junto.</p>
-        </div>
-        <div class="bento"></div>
-      </div>
-    </section>
-
-    <section class="catalog" id="catalogo">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Catálogo</h2>
-          <p class="catalog__count" aria-live="polite"></p>
-        </div>
-        <div class="filters">
-          <div class="seg" role="group" aria-label="Tipo de producto">
-            <button type="button" class="seg__btn is-on" data-kind="todo" aria-pressed="true">Todo</button>
-            <button type="button" class="seg__btn" data-kind="mueble" aria-pressed="false">Muebles</button>
-            <button type="button" class="seg__btn" data-kind="electro" aria-pressed="false">Electro</button>
-          </div>
-          <div class="chips" role="group" aria-label="Ambiente"></div>
-          <label class="sort">Ordenar
-            <select id="orden">
-              <option value="destacados">Destacados</option>
-              <option value="menor">Menor precio</option>
-              <option value="mayor">Mayor precio</option>
-            </select>
-          </label>
-        </div>
-        <ul class="grid" role="list"></ul>
-        <p class="note">Precios de referencia en pesos argentinos, sujetos a cambios. Consultá stock, colores y medidas antes de comprar.</p>
-      </div>
-    </section>
-
-    <section class="electro">
-      <div class="wrap electro__in">
-        <div class="electro__copy">
-          <h2>Electrodomésticos con garantía oficial</h2>
-          <p>Heladeras, lavarropas, cocinas y aires de marcas con service en todo el país. Te lo llevamos, lo instalamos y nos llevamos el viejo.</p>
-          <ul class="electro__list">
-            <li>Instalación de aire acondicionado incluida</li>
-            <li>Retiro de tu electrodoméstico usado</li>
-            <li>Factura A o B</li>
-          </ul>
-          <a class="btn btn--light" href="#catalogo" data-jump="electro">Ver electrodomésticos</a>
-        </div>
-        <div class="electro__art" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <section class="how" id="como-comprar">
-      <div class="wrap">
-        <div class="sec-head"><h2>Cómo comprar</h2></div>
-        <ol class="steps">
-          <li><h3>Armá tu lista</h3><p>Sumá los productos que te interesan desde el catálogo o desde el living.</p></li>
-          <li><h3>Mandanos la consulta</h3><p>Te confirmamos stock, colores, medidas y el precio final con envío.</p></li>
-          <li><h3>Recibilo en tu casa</h3><p>Elegís el día. Los muebles llegan armados y los electro, instalados.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="contact" id="contacto">
-      <div class="wrap contact__in">
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie__news">
         <div>
-          <h2>Visitá el showroom</h2>
-          <p class="contact__addr">Av. Siempreviva 742, Buenos Aires<br>Lunes a viernes de 10 a 19 h, sábados de 10 a 14 h</p>
-          <p class="contact__small">Dirección y horarios de ejemplo.</p>
+          <h2 class="pie__titulo">Enterate primero de las ofertas</h2>
+          <p>Te avisamos de descuentos y novedades. Sin spam.</p>
         </div>
-        <form class="form" novalidate>
-          <label for="f-nombre">Tu nombre</label>
-          <input id="f-nombre" name="nombre" autocomplete="name" required>
-          <label for="f-contacto">Email o teléfono</label>
-          <input id="f-contacto" name="contacto" autocomplete="email" required>
-          <label for="f-mensaje">¿Qué estás buscando?</label>
-          <textarea id="f-mensaje" name="mensaje" rows="3"></textarea>
-          <button class="btn btn--ink" type="submit">Enviar consulta</button>
-          <p class="form__msg" role="status"></p>
+        <form class="news" novalidate>
+          <label class="sr" for="news-mail">Tu email</label>
+          <input id="news-mail" type="email" placeholder="Tu email" required>
+          <button class="btn btn--light">Suscribirme</button>
+          <p class="news__msg" role="status"></p>
         </form>
       </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot__cols">
-        <div><h3>Tienda</h3><a href="#catalogo" data-jump="mueble">Muebles</a><a href="#catalogo" data-jump="electro">Electrodomésticos</a><a href="#ambientes">Ambientes</a></div>
-        <div><h3>Ayuda</h3><a href="#como-comprar">Cómo comprar</a><a href="#contacto">Contacto</a></div>
-        <div><h3>Showroom</h3><p>Av. Siempreviva 742<br>Buenos Aires</p></div>
+      <div class="pie__grid">
+        <div class="pie__marca">
+          <a class="logo logo--claro" href="#/">Morada</a>
+          <p data-cfg="descripcion"></p>
+          <div class="redes">
+            <a data-red="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a>
+            <a data-red="facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4.5h-3c-2.5 0-4 1.6-4 4V11H7.5v3.5H10V21h3.5v-6.5h3l.5-3.5h-3.5V9c0-.6.4-1 1-1z" fill="currentColor"/></svg></a>
+            <a data-red="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M15 3c.4 2.3 1.9 3.8 4.2 4v3.2c-1.6 0-3-.5-4.2-1.3V15a5.5 5.5 0 1 1-5.5-5.5c.3 0 .6 0 .9.1v3.3a2.3 2.3 0 1 0 1.5 2.1V3z" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3>Comprar</h3>
+          <ul><li><a href="#/catalogo/muebles">Muebles</a></li><li><a href="#/catalogo/electro">Electrodomésticos</a></li><li><a href="#/catalogo/tecno">Tecnología</a></li><li><a href="#/ofertas">Ofertas</a></li><li><a href="#/novedades">Novedades</a></li></ul>
+        </div>
+        <div>
+          <h3>Ayuda</h3>
+          <ul><li><a href="#/seguimiento">Seguir mi pedido</a></li><li><a href="#/legal/devoluciones">Cambios y devoluciones</a></li><li><a href="#/legal/terminos">Términos y condiciones</a></li><li><a href="#/legal/privacidad">Política de privacidad</a></li><li><a href="#/contacto">Contacto</a></li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul class="pie__datos">
+            <li data-cfg="direccion"></li>
+            <li>Tel. <span data-cfg="telefono"></span></li>
+            <li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a data-cfg-mail href="#"></a></li>
+            <li data-cfg="horarios"></li>
+          </ul>
+        </div>
       </div>
-      <p class="foot__mark" aria-hidden="true">Morada</p>
-      <p class="foot__legal">© <span id="year"></span> Morada. Muebles y electrodomésticos.</p>
+      <div class="pie__legal">
+        <span>© <span id="anio"></span> <span data-cfg="tienda"></span>. Precios y productos de ejemplo.</span>
+        <a class="pie__admin" href="admin.html">Panel de administración</a>
+        <span class="pie__pagos">Tarjetas de crédito y débito · Mercado Pago · Transferencia</span>
+      </div>
     </div>
   </footer>
 
-  <aside class="drawer" id="lista" aria-label="Mi lista" hidden>
-    <div class="drawer__panel">
-      <div class="drawer__head">
-        <h2>Mi lista</h2>
-        <button class="drawer__close" type="button" aria-label="Cerrar lista">×</button>
-      </div>
-      <ul class="drawer__items" role="list"></ul>
-      <p class="drawer__empty">Tu lista está vacía. Sumá productos desde el catálogo.</p>
-      <div class="drawer__foot">
-        <p class="drawer__total"></p>
-        <button class="btn btn--ink drawer__send" type="button">Copiar consulta</button>
-        <p class="drawer__msg" role="status"></p>
-      </div>
+  <div class="comp-bar" hidden>
+    <div class="wrap comp-bar__in">
+      <span class="comp-bar__txt"></span>
+      <a class="btn btn--light btn--sm" href="#/comparar">Comparar</a>
+      <button class="comp-bar__limpiar" type="button">Limpiar</button>
     </div>
-  </aside>
+  </div>
 
-  <!-- El orden importa: primero los datos, al final inicio.js -->
+  <div class="chat" hidden>
+    <div class="chat__head"><b>Hablá con un vendedor</b><button class="icon-btn icon-btn--sm chat__cerrar" aria-label="Cerrar chat" data-ico="cerrar"></button></div>
+    <p class="chat__intro">Hola, ¿en qué te ayudamos? Elegí un tema y seguimos por WhatsApp.</p>
+    <div class="chat__temas"></div>
+  </div>
+  <button class="wa-float" aria-label="Consultar por WhatsApp" aria-expanded="false"><span data-ico="whatsapp"></span></button>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- El orden importa: datos, estado, piezas comunes, páginas y al final app.js -->
   <script src="js/datos.js"></script>
-  <script src="js/utilidades.js"></script>
   <script src="js/ilustraciones.js"></script>
-  <script src="js/estado.js"></script>
-  <script src="js/ambientes.js"></script>
-  <script src="js/filtros.js"></script>
-  <script src="js/catalogo.js"></script>
-  <script src="js/lista.js"></script>
-  <script src="js/living.js"></script>
-  <script src="js/inicio.js"></script>
+  <script src="js/tienda.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/paginas/inicio.js"></script>
+  <script src="js/paginas/catalogo.js"></script>
+  <script src="js/paginas/producto.js"></script>
+  <script src="js/paginas/carrito.js"></script>
+  <script src="js/paginas/checkout.js"></script>
+  <script src="js/paginas/cuenta.js"></script>
+  <script src="js/paginas/info.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
