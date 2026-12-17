@@ -1,0 +1,59 @@
+/* Pie de página, barra del comparador, WhatsApp flotante y chat */
+.pie { background: var(--tinta); color: #CFCBC5; margin-top: 2rem; padding-top: 3.5rem; }
+.pie a { color: #CFCBC5; text-decoration: none; }
+.pie a:hover { color: var(--blanco); }
+.pie__news { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: 2rem; align-items: center; padding-bottom: 3rem; border-bottom: 1px solid #2E2D2B; }
+.pie__titulo { color: var(--blanco); font-size: clamp(1.3rem, 2.2vw, 1.75rem); margin-bottom: .4rem; }
+.news { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
+.news input { min-height: 48px; padding: .6rem 1rem; border-radius: var(--r-sm); border: 1px solid #3A3936; background: #1F1E1C; color: var(--blanco); }
+.news input::placeholder { color: #8F8B85; }
+.news input:focus { outline: none; border-color: #8F8B85; }
+.news__msg { grid-column: 1 / -1; font-size: .85rem; color: #9FD8B6; }
+.news__msg.is-error { color: #F2A7A0; }
+.pie__grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 2rem; padding-block: 3rem; }
+.pie__marca { display: grid; gap: 1rem; align-content: start; }
+.pie__marca p { font-size: .9rem; max-width: 34ch; }
+.logo--claro { color: var(--blanco) !important; }
+.pie h3 { color: var(--blanco); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem; }
+.pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; font-size: .9rem; }
+.pie__datos li { line-height: 1.4; }
+.redes { display: flex; gap: .5rem; }
+.redes a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #3A3936; display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.redes a[hidden] { display: none; }
+.redes a:hover { background: var(--blanco); color: var(--tinta); border-color: var(--blanco); }
+.redes svg { width: 18px; height: 18px; }
+.pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1.5rem calc(1.5rem + 64px); border-top: 1px solid #2E2D2B; font-size: .8rem; color: #8F8B85; }
+.pie__admin { color: #8F8B85 !important; text-decoration: underline !important; text-underline-offset: 3px; }
+
+.comp-bar { position: fixed; left: 50%; bottom: 1.25rem; z-index: 40; transform: translateX(-50%); width: min(560px, calc(100% - 2rem)); border-radius: 14px; background: var(--tinta); color: var(--blanco); box-shadow: var(--sombra-alta); animation: subir .3s var(--ease); }
+.comp-bar[hidden] { display: none; }
+.comp-bar__in { width: auto; display: flex; align-items: center; gap: 1rem; padding: .7rem .8rem .7rem 1.1rem; }
+.comp-bar__txt { flex: 1; font-size: .88rem; }
+.comp-bar__limpiar { background: none; border: 0; color: #CFCBC5; font-size: .85rem; text-decoration: underline; }
+@keyframes subir { from { opacity: 0; transform: translate(-50%, 20px); } }
+
+.wa-float { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50; width: 60px; height: 60px; border-radius: 50%; border: 0; background: #25D366; color: var(--blanco); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(37, 211, 102, .4); transition: transform .2s var(--ease); }
+.wa-float:hover { transform: scale(1.07); }
+.wa-float svg { width: 30px; height: 30px; }
+.wa-float[aria-expanded="true"] { background: #1DA851; }
+.chat { position: fixed; right: 1.25rem; bottom: 92px; z-index: 50; width: min(340px, calc(100% - 2.5rem)); border-radius: var(--r); background: var(--blanco); box-shadow: var(--sombra-alta); overflow: hidden; animation: chat .25s var(--ease); }
+.chat[hidden] { display: none; }
+@keyframes chat { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.chat__head { display: flex; justify-content: space-between; align-items: center; padding: .8rem .8rem .8rem 1.1rem; background: #075E54; color: var(--blanco); }
+.chat__head .icon-btn { color: var(--blanco); background: transparent; }
+.chat__intro { margin: 1rem 1rem .5rem; padding: .7rem .9rem; border-radius: 4px 12px 12px 12px; background: var(--suave); font-size: .9rem; }
+.chat__temas { display: grid; gap: .4rem; padding: .5rem 1rem 1rem; }
+.chat__temas a { padding: .6rem .9rem; border-radius: 10px; border: 1px solid var(--linea); font-size: .88rem; font-weight: 500; text-decoration: none; transition: border-color .2s, background .2s; }
+.chat__temas a:hover { border-color: #25D366; background: #F1FBF5; }
+
+@media (max-width: 900px) {
+  .pie__news { grid-template-columns: 1fr; }
+  .pie__grid { grid-template-columns: 1fr 1fr; }
+  .pie__marca { grid-column: 1 / -1; }
+  body:has(.compra-fija.is-on) .wa-float { bottom: 84px; }
+}
+@media (max-width: 520px) {
+  .news { grid-template-columns: 1fr; }
+  .comp-bar { bottom: 88px; }
+  .wa-float { width: 54px; height: 54px; right: 1rem; bottom: 1rem; }
+}

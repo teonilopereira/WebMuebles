@@ -1,59 +1,80 @@
 # WebMuebles
 
-Sitio web de **Morada**, una tienda de muebles y electrodomésticos (nombre de ejemplo, cambialo por el tuyo).
+Tienda online de **Morada**: muebles, electrodomésticos y tecnología (nombre de ejemplo, cambialo por el tuyo).
 
-Es un sitio estático: HTML, CSS y JavaScript sin dependencias ni paso de build. Se puede abrir `index.html` directo en el navegador o publicar en cualquier hosting estático (GitHub Pages, Netlify, Vercel).
+Es un sitio estático: HTML, CSS y JavaScript sin dependencias ni paso de build. Se puede abrir `index.html` directo en el navegador o publicar en cualquier hosting estático.
 
 ## Qué tiene
 
-- Un living ilustrado con puntos que muestran cada producto.
-- Colecciones por ambiente (living, cocina, comedor, dormitorio, lavadero, climatización).
-- Catálogo filtrable por tipo y por ambiente, con orden por precio.
-- Banda de electrodomésticos con garantía oficial.
-- "Mi lista": el visitante junta productos y copia la consulta para mandarla por WhatsApp o mail. La lista queda guardada en su navegador.
-- Sección "Cómo comprar" y formulario de contacto.
-- Responsive, con foco visible y respeta "reducir movimiento".
+**Para el cliente**
+
+- Encabezado con logo, buscador inteligente (tolera errores de tipeo y sugiere mientras escribís), WhatsApp, cuenta, favoritos y carrito.
+- Menú Inicio, Muebles, Electrodomésticos, Tecnología, Ofertas, Novedades y Contacto, con submenús al pasar el mouse (acordeón en el celular).
+- Inicio con banner editable, categorías, ofertas por tiempo limitado con cuenta regresiva, promociones bancarias, combos, más vendidos y recomendados según lo que miraste.
+- Catálogo con filtros por precio, marca, categoría, color, tamaño, disponibilidad y descuento, y orden por menor y mayor precio, más vendidos, más nuevos y mejor valorados.
+- Ficha de producto con galería, zoom, financiación, colores, stock, fecha de entrega, envío por código postal, características técnicas, medidas, garantía, opiniones y productos relacionados.
+- Carrito con cantidades, cupones, envío según código postal o retiro en el local y total automático.
+- Compra en 5 pasos: datos, dirección, envío, pago (tarjeta de crédito o débito, Mercado Pago, transferencia con 10% off, cuotas) y revisión.
+- Seguimiento de pedido, historial de compras, favoritos, comparador de electrodomésticos, avisos de ofertas, botón flotante de WhatsApp con temas frecuentes y formulario de contacto.
+- Pie con datos de contacto, redes, horarios, newsletter, políticas de privacidad, términos y devoluciones.
+- Responsive, con foco visible y navegación con teclado.
+
+**Panel de administración** (`admin.html`, enlazado al pie de la tienda)
+
+- Resumen de ventas, pedidos para despachar, stock para reponer y más vendidos.
+- Productos: crear, editar, eliminar, subir fotos, cambiar precio y stock.
+- Categorías, ofertas por producto, cupones de descuento y combos.
+- Pedidos con cambio de estado (el cliente lo ve en "Seguir mi pedido").
+- Clientes, consultas del formulario y suscriptos a ofertas.
+- Banner principal del inicio y datos de la tienda (teléfono, WhatsApp, email, dirección, horarios, cuotas, envío gratis y redes).
+
+## Importante: hoy funciona en modo demostración
+
+Todo se guarda en el navegador (`localStorage`). Eso significa que:
+
+- Lo que cambiás en el panel se ve solo en el navegador donde lo cambiaste, no en el de tus clientes.
+- El panel no tiene contraseña real.
+- Los pedidos no cobran nada y no se mandan emails.
+
+Para usarla como tienda real hacen falta tres cosas:
+
+1. **Un servidor con base de datos** (por ejemplo Supabase, que tiene plan gratis) para guardar productos, pedidos y clientes, y para el ingreso con contraseña al panel.
+2. **Una cuenta de Mercado Pago** (o de otro procesador) para cobrar con tarjeta. Los datos de la tarjeta se cargan en la pantalla del procesador; la tienda nunca los guarda.
+3. **Un servicio de email** para las confirmaciones de compra, los avisos de ofertas y el formulario de contacto.
 
 ## Archivos
 
 ```
-index.html           la página
+index.html             la tienda
+admin.html             el panel de administración
 css/
-  base.css           colores, tipografía y botones
-  encabezado.css     barra superior y menú
-  portada.css        living de la portada
-  ambientes.css      "Comprá por ambiente"
-  catalogo.css       filtros y fichas de productos
-  secciones.css      electrodomésticos, cómo comprar, contacto y pie
-  lista.css          panel "Mi lista"
-  responsive.css     ajustes para tablet y celular (va último)
+  base.css             colores, tipografía, botones, formularios y tarjetas
+  encabezado.css       barra de promos, encabezado, buscador y menú
+  inicio.css           banner, categorías, ofertas y combos
+  catalogo.css         filtros y grilla
+  producto.css         ficha de producto
+  compra.css           carrito y checkout
+  cuenta.css           cuenta, seguimiento, comparador, contacto y textos legales
+  pie.css              pie, comparador flotante, WhatsApp y chat
+  admin.css            panel de administración
 js/
-  datos.js           productos, ambientes y cuotas
-  utilidades.js      formato de precios
-  ilustraciones.js   dibujos de los productos
-  estado.js          filtros elegidos y lista guardada
-  ambientes.js       grilla de ambientes
-  filtros.js         filtros del catálogo
-  catalogo.js        fichas de productos
-  lista.js           panel "Mi lista"
-  living.js          puntos del living
-  inicio.js          formulario y arranque (va último)
+  datos.js             categorías, productos, combos, cupones y datos de la tienda
+  ilustraciones.js     dibujos que se usan cuando un producto no tiene foto
+  tienda.js            carrito, favoritos, envíos, cupones y pedidos
+  ui.js                íconos, tarjetas de producto y piezas comunes
+  paginas/*.js         una página cada uno: inicio, catálogo, producto, carrito, checkout, cuenta e info
+  app.js               menú, buscador y navegación (va último)
+  admin.js             el panel
 ```
 
-Los scripts se cargan en ese orden desde `index.html`, porque cada uno usa lo que definen los anteriores.
+Los scripts se cargan en ese orden, porque cada uno usa lo que definen los anteriores.
 
 ## Cómo editar
 
-- **Productos y precios:** el array `PRODUCTOS` en `js/datos.js`. Cada producto tiene `tipo` (`mueble` o `electro`), `ambiente`, `arte` (la ilustración que usa) y, si querés, `colores`, `tag` y `foto`.
-- **Fotos reales:** guardá las fotos en una carpeta `img/` y poné la ruta en `foto` (por ejemplo `foto: "img/sofa.jpg"`). La ficha muestra la foto en lugar de la ilustración.
-- **Cuotas:** la constante `CUOTAS` en `js/datos.js`.
-- **Colores y tipografías:** variables en `:root`, en `css/base.css`.
-- **Textos, dirección y horarios:** `index.html`. La dirección y los horarios son de ejemplo.
-
-## Pendiente
-
-- El formulario de contacto todavía no envía mensajes: hay que conectarlo a un servicio (por ejemplo Netlify Forms o Formspree) o a un mail.
-- Los precios y productos son de ejemplo.
+- **Productos, precios y fotos:** desde el panel. Para cambiar los datos de ejemplo que trae la tienda, editá `PRODUCTOS_BASE` en `js/datos.js`. Un producto con `fotos: ["img/sofa-1.jpg", ...]` muestra esas fotos en lugar del dibujo.
+- **Datos de contacto, WhatsApp y redes:** desde el panel, o `CONFIG_BASE` en `js/datos.js`. El número de WhatsApp de ejemplo no es real: cambialo antes de publicar.
+- **Colores y tipografía:** variables en `:root`, en `css/base.css`.
+- **Textos legales:** `js/paginas/info.js`. Son de ejemplo y hay que revisarlos.
 
 ## Ver en local
 

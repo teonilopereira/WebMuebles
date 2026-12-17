@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de administración · Morada</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/compra.css">
+  <link rel="stylesheet" href="css/cuenta.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm-body">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="blur-sombra" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="blur-suave" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+      <linearGradient id="g-tela" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9BBA8"/><stop offset="1" stop-color="#A8977F"/></linearGradient>
+      <linearGradient id="g-tela-osc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B3A38C"/><stop offset="1" stop-color="#8E7D66"/></linearGradient>
+      <radialGradient id="g-almohadon" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#DCD0BF"/><stop offset="1" stop-color="#B09F87"/></radialGradient>
+      <linearGradient id="g-terciopelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A2E3A"/><stop offset="1" stop-color="#4E1A24"/></linearGradient>
+      <radialGradient id="g-terciopelo-luz" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#9A4452"/><stop offset="1" stop-color="#5B1F2B"/></radialGradient>
+      <linearGradient id="g-roble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C89B6D"/><stop offset="1" stop-color="#9C7048"/></linearGradient>
+      <linearGradient id="g-nogal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E4A2F"/><stop offset="1" stop-color="#4A301E"/></linearGradient>
+      <linearGradient id="g-acero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9BDC0"/><stop offset=".35" stop-color="#ECEEEF"/><stop offset=".6" stop-color="#D3D7D9"/><stop offset="1" stop-color="#A6ABAE"/></linearGradient>
+      <linearGradient id="g-blanco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E6E7E6"/><stop offset=".4" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCDDDC"/></linearGradient>
+      <linearGradient id="g-negro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3A3C"/><stop offset="1" stop-color="#121214"/></linearGradient>
+      <linearGradient id="g-pantalla" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3440"/><stop offset=".55" stop-color="#151A21"/><stop offset="1" stop-color="#0C0F13"/></linearGradient>
+      <radialGradient id="g-vidrio" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5E6A73"/><stop offset=".7" stop-color="#1E2429"/><stop offset="1" stop-color="#101417"/></radialGradient>
+      <radialGradient id="g-luz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7B8" stop-opacity=".95"/><stop offset="1" stop-color="#FFE7B8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="g-lino" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EEDF"/><stop offset="1" stop-color="#E2D3B8"/></linearGradient>
+      <linearGradient id="g-sabana" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E2DE"/></linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Acceso de demostración: este panel guarda en el navegador. Con un servidor se reemplaza por un ingreso real. -->
+  <div class="adm-ingreso" hidden>
+    <form class="adm-ingreso__caja">
+      <a class="logo" href="index.html">Morada</a>
+      <h1>Panel de administración</h1>
+      <p>Desde acá cargás productos, precios, ofertas, pedidos y banners.</p>
+      <p class="adm-nota"><b>Modo demostración.</b> Los cambios se guardan solo en este navegador y el acceso no tiene contraseña. Para que el panel sea privado y los cambios lleguen a todos los clientes hay que conectarlo a un servidor.</p>
+      <button class="btn btn--ink btn--lg btn--block">Entrar al panel de prueba</button>
+      <a class="link-volver" href="index.html">Volver a la tienda</a>
+    </form>
+  </div>
+
+  <div class="adm" hidden>
+    <aside class="adm-lado">
+      <a class="logo logo--claro" href="index.html">Morada</a>
+      <span class="adm-lado__tag">Administración</span>
+      <nav class="adm-nav" aria-label="Secciones del panel"></nav>
+      <div class="adm-lado__pie">
+        <a href="index.html" target="_blank" rel="noopener">Ver la tienda</a>
+        <button type="button" data-salir>Salir</button>
+      </div>
+    </aside>
+    <div class="adm-main">
+      <header class="adm-top">
+        <button class="icon-btn adm-top__menu" type="button" aria-label="Abrir menú" data-ico="menu"></button>
+        <h1 class="adm-top__titulo"></h1>
+        <span class="adm-top__demo">Modo demostración: los cambios quedan en este navegador</span>
+      </header>
+      <main class="adm-vista" id="vista"></main>
+    </div>
+  </div>
+
+  <dialog class="adm-dialogo"><form method="dialog" class="adm-dialogo__form"></form></dialog>
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/datos.js"></script>
+  <script src="js/ilustraciones.js"></script>
+  <script src="js/tienda.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
