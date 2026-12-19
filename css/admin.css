@@ -1,6 +1,6 @@
 /* Panel de administración */
 .adm-body { background: var(--suave); }
-.logo { font-size: 1.6rem; font-weight: 700; font-stretch: 125%; letter-spacing: -0.05em; text-decoration: none; color: var(--tinta); }
+.logo { font-family: var(--serif); font-size: 1.7rem; font-weight: 400; text-decoration: none; color: var(--tinta); }
 .logo--claro { color: var(--blanco); }
 .adm-ingreso { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
 .adm-ingreso[hidden], .adm[hidden] { display: none; }
@@ -22,7 +22,7 @@
 
 .adm-main { min-width: 0; }
 .adm-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1rem; padding: 1rem clamp(1rem, 3vw, 2.5rem); background: rgba(245, 244, 241, .9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
-.adm-top__titulo { font-size: 1.5rem; font-stretch: 110%; }
+.adm-top__titulo { font-size: 1.6rem; }
 .adm-top__menu { display: none; }
 .adm-top__demo { margin-left: auto; padding: .35rem .75rem; border-radius: 99px; background: var(--vino-suave); color: var(--vino); font-size: .78rem; font-weight: 600; }
 .adm-vista { display: grid; gap: 1.25rem; padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 4rem; align-content: start; }
@@ -31,7 +31,7 @@
 .adm-caja--tabla { padding: 0; overflow: hidden; }
 .adm-caja--tabla .tabla-scroll { border: 0; border-radius: 0; }
 .adm-caja__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.adm-caja__head h2, .adm-caja > h2, .adm-form > h2 { font-size: 1.1rem; font-stretch: 100%; }
+.adm-caja__head h2, .adm-caja > h2, .adm-form > h2 { font-size: 1.1rem; font-family: var(--font); font-weight: 700; }
 .adm-caja__head a { font-size: .85rem; color: var(--tinta-2); }
 .adm-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .adm-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }

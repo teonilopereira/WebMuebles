@@ -50,7 +50,7 @@ admin.html             el panel de administración
 css/
   base.css             colores, tipografía, botones, formularios y tarjetas
   encabezado.css       barra de promos, encabezado, buscador y menú
-  inicio.css           banner, categorías, ofertas y combos
+  inicio.css           portada, ambientes, categorías, sobre Morada, servicios, oferta y combos
   catalogo.css         filtros y grilla
   producto.css         ficha de producto
   compra.css           carrito y checkout
@@ -60,6 +60,7 @@ css/
 js/
   datos.js             categorías, productos, combos, cupones y datos de la tienda
   ilustraciones.js     dibujos que se usan cuando un producto no tiene foto
+  escenas.js           escenas dibujadas del inicio (living, rincón y oferta)
   tienda.js            carrito, favoritos, envíos, cupones y pedidos
   ui.js                íconos, tarjetas de producto y piezas comunes
   paginas/*.js         una página cada uno: inicio, catálogo, producto, carrito, checkout, cuenta e info
@@ -73,7 +74,8 @@ Los scripts se cargan en ese orden, porque cada uno usa lo que definen los anter
 
 - **Productos, precios y fotos:** desde el panel. Para cambiar los datos de ejemplo que trae la tienda, editá `PRODUCTOS_BASE` en `js/datos.js`. Un producto con `fotos: ["img/sofa-1.jpg", ...]` muestra esas fotos en lugar del dibujo.
 - **Datos de contacto, WhatsApp y redes:** desde el panel, o `CONFIG_BASE` en `js/datos.js`. El número de WhatsApp de ejemplo no es real: cambialo antes de publicar.
-- **Colores y tipografía:** variables en `:root`, en `css/base.css`.
+- **Colores y tipografía:** variables en `:root`, en `css/base.css`. El estilo es cálido: fondo crema, madera y marrón oscuro, con títulos en DM Serif Display y textos en Manrope.
+- **Portada:** el título y el texto se cambian desde el panel, en Banners. Si subís una foto, reemplaza a la escena dibujada.
 - **Textos legales:** `js/paginas/info.js`. Son de ejemplo y hay que revisarlos.
 
 ## Ver en local

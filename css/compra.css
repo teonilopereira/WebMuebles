@@ -33,7 +33,7 @@
 .cupon-msg.is-error { color: #B3261E; }
 
 .resumen-compra { border-radius: var(--r); background: var(--suave); padding: 1.25rem; }
-.resumen-compra h2 { font-size: 1.1rem; font-stretch: 100%; margin-bottom: .8rem; }
+.resumen-compra h2 { font-size: 1.1rem; margin-bottom: .8rem; }
 .resumen-compra dl { margin: 0; display: grid; gap: .55rem; }
 .resumen-compra dl div { display: flex; justify-content: space-between; gap: 1rem; font-size: .92rem; }
 .resumen-compra dt { color: var(--tinta-2); }

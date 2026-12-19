@@ -18,7 +18,7 @@
 
 .compra { display: grid; gap: 1rem; }
 .compra__marca { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); }
-.compra__nombre { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-stretch: 105%; margin-top: -.5rem; }
+.compra__nombre { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-top: -.5rem; }
 .compra__rating { display: inline-flex; align-items: center; gap: .5rem; font-size: .88rem; color: var(--tinta-2); text-decoration: none; justify-self: start; }
 .compra__rating:hover span { text-decoration: underline; }
 .compra__ahorro { color: var(--vino); font-weight: 600; font-size: .9rem; margin-top: -.6rem; }
