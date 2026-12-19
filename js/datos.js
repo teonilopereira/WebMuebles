@@ -174,8 +174,8 @@ const CONFIG_BASE = {
   envioGratisDesde: 900000,
   redes: { instagram: "https://www.instagram.com/", facebook: "https://www.facebook.com/", tiktok: "https://www.tiktok.com/" },
   banner: {
-    titulo: "Renová tu hogar, renová tu vida",
-    texto: "Muebles de diseño y electrodomésticos de marcas oficiales. Envío y armado en CABA y GBA, hasta 12 cuotas.",
+    titulo: "Equipá la casa que soñás",
+    texto: "Muebles para cada ambiente y electrodomésticos de marcas oficiales, con envío, armado y 12 cuotas sin interés.",
     imagen: "",
   },
 };
