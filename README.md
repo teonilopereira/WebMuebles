@@ -61,6 +61,7 @@ js/
   datos.js             categorías, productos, combos, cupones y datos de la tienda
   ilustraciones.js     dibujos que se usan cuando un producto no tiene foto
   escenas.js           escenas dibujadas del inicio (living, rincón y oferta)
+img/ambientes/         fotos de ambientes del inicio (no son de productos)
   tienda.js            carrito, favoritos, envíos, cupones y pedidos
   ui.js                íconos, tarjetas de producto y piezas comunes
   paginas/*.js         una página cada uno: inicio, catálogo, producto, carrito, checkout, cuenta e info
@@ -85,3 +86,15 @@ python3 -m http.server 8000
 ```
 
 y abrir http://localhost:8000
+
+## Fotos de ambientes
+
+Las fotos de `img/ambientes/` son de Unsplash y se usan bajo la [licencia de Unsplash](https://unsplash.com/license), que permite usarlas gratis, también en sitios comerciales, sin pedir permiso. No son fotos de los productos de la tienda.
+
+- `portada-living.jpg`: Spacejoy, https://unsplash.com/photos/c0JoR_-2x3E
+- `sobre-living.jpg`: Clay Banks, https://unsplash.com/photos/KjkZqlBayFc
+- `ambiente-living.jpg`: Tim Schmidbauer, https://unsplash.com/photos/0_823YYKH0Q
+- `ambiente-dormitorio.jpg`: Clay Banks, https://unsplash.com/photos/9MbWyxGzvD0
+- `ambiente-cocina.jpg`: João Emanuel, https://unsplash.com/photos/mOeqZq0gwVE
+
+Si una foto no carga, se ve la escena dibujada que está debajo.

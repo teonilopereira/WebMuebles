@@ -66,6 +66,13 @@ const ACCESOS = [
   { ico: "oficina", nombre: "Oficina", href: "#/catalogo/muebles/escritorios", tono: "madera" },
 ];
 
+// Fotos de ambientes (Unsplash, licencia libre) que llevan a cada sección del catálogo
+const IDEAS = [
+  { nombre: "Living", texto: "Sofás y sillones", href: "#/catalogo/muebles/sofas", foto: "ambiente-living.jpg", alt: "Living con sofá rosado y mesa de piedra a la luz de la tarde" },
+  { nombre: "Dormitorio", texto: "Camas y colchones", href: "#/catalogo/muebles/camas", foto: "ambiente-dormitorio.jpg", alt: "Dormitorio con cama de madera, almohadones rayados y pared de madera" },
+  { nombre: "Cocina", texto: "Heladeras, cocinas y más", href: "#/catalogo/electro", foto: "ambiente-cocina.jpg", alt: "Cocina de madera clara con mesada gris y ventanal" },
+];
+
 Paginas.inicio = () => {
   const cfg = Tienda.config();
   const prods = Tienda.productos();
@@ -75,7 +82,7 @@ Paginas.inicio = () => {
   const vistos = Tienda.vistos().map((id) => Tienda.producto(id)).filter(Boolean);
   const catsVistas = [...new Set(vistos.map((p) => p.cat))];
   const recomendados = prods.filter((p) => catsVistas.includes(p.cat) && !vistos.slice(0, 3).some((v) => v.id === p.id)).slice(0, 8);
-  const fondo = cfg.banner.imagen ? `<img class="hero__img" src="${esc(cfg.banner.imagen)}" alt="">` : ESCENAS.hero;
+  const fondo = cfg.banner.imagen ? `<img class="hero__img" src="${esc(cfg.banner.imagen)}" alt="">` : `${ESCENAS.hero}<img class="hero__img hero__img--foto" src="img/ambientes/portada-living.jpg" alt="Living luminoso con sofá claro, sillón, puf y espejos de ratán" fetchpriority="high">`;
   const maxOff = ofertas.length ? Math.max(...ofertas.map((p) => Tienda.descuento(p))) : 0;
 
   return {
@@ -108,6 +115,17 @@ Paginas.inicio = () => {
       ${filaProductos(vendidos)}
     </section>
 
+    <section class="sec wrap sec--sin-arriba" aria-labelledby="t-ideas">
+      <div class="sec__head"><h2 id="t-ideas">Ideas para cada ambiente</h2></div>
+      <div class="ideas">
+        ${IDEAS.map((x) => `<a class="idea" href="${x.href}">
+          <img src="img/ambientes/${x.foto}" alt="${esc(x.alt)}" loading="lazy">
+          <span class="idea__txt"><b>${x.nombre}</b><span>${x.texto} ${ICONO.flecha}</span></span>
+        </a>`).join("")}
+      </div>
+      <p class="creditos">Fotos de ambientes de Spacejoy, Clay Banks, Tim Schmidbauer y João Emanuel en Unsplash.</p>
+    </section>
+
     <section class="sec wrap sec--sin-arriba" aria-labelledby="t-cats">
       <div class="sec__head"><h2 id="t-cats">¿Qué estás buscando?</h2></div>
       ${GRUPOS.map((g) => `<div class="cats-grupo">
@@ -118,7 +136,7 @@ Paginas.inicio = () => {
 
     <section class="sobre" aria-labelledby="t-sobre">
       <div class="wrap sobre__in">
-        <div class="sobre__img">${ESCENAS.sobre}</div>
+        <div class="sobre__img">${ESCENAS.sobre}<img src="img/ambientes/sobre-living.jpg" alt="Living con sofá blanco, sillón de pana y mesas de madera junto a un ventanal" loading="lazy"></div>
         <div class="sobre__txt">
           <p class="sobre__marca">Sobre Morada</p>
           <h2 id="t-sobre">Todo para tu casa, en un solo lugar</h2>
