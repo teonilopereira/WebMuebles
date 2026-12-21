@@ -1,58 +1,23 @@
-// Página de inicio: banner, categorías, ofertas, combos y más vendidos.
+// Página de inicio (estilo cálido): portada, ambientes, destacados, categorías, sobre Morada, servicios, oferta, combos.
 window.Paginas = window.Paginas || {};
 
-const ESCENA_LIVING = `<svg class="hero__svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
-<linearGradient id="h-pared" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFE9E1"/><stop offset="1" stop-color="#D9CFC2"/></linearGradient>
-<linearGradient id="h-piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B88A5E"/><stop offset="1" stop-color="#8F6440"/></linearGradient>
-<linearGradient id="h-haz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4DE" stop-opacity=".85"/><stop offset="1" stop-color="#FFF4DE" stop-opacity="0"/></linearGradient>
-<linearGradient id="h-alfombra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9E2D6"/><stop offset="1" stop-color="#D8CDBC"/></linearGradient>
-</defs>
-<rect width="1600" height="900" fill="url(#h-pared)"/>
-<rect x="120" y="70" width="380" height="520" fill="#F7F3EC"/>
-<rect x="120" y="70" width="380" height="520" fill="none" stroke="#2A2622" stroke-width="10"/>
-<path d="M310 70v520M120 330h380" stroke="#2A2622" stroke-width="6"/>
-<polygon points="120,590 500,590 900,900 360,900" fill="url(#h-haz)" opacity=".7"/>
-<rect x="1010" y="150" width="220" height="280" fill="#F4EFE7" stroke="#2A2622" stroke-width="6"/>
-<circle cx="1120" cy="260" r="62" fill="#5B1F2B"/>
-<rect x="1050" y="330" width="140" height="56" fill="#C89B6D"/>
-<rect y="640" width="1600" height="260" fill="url(#h-piso)"/>
-<g stroke="#7E5636" stroke-opacity=".35" stroke-width="2"><path d="M0 700h1600M0 770h1600M0 850h1600"/><path d="M200 640v60M640 700v70M1080 640v60M420 770v80M900 770v80M1380 700v70"/></g>
-<ellipse cx="760" cy="790" rx="560" ry="90" fill="url(#h-alfombra)"/>
-<ellipse cx="760" cy="700" rx="430" ry="30" fill="#2A1C10" opacity=".35" filter="url(#blur-suave)"/>
-<g>
-<rect x="360" y="520" width="800" height="150" rx="34" fill="url(#g-tela-osc)"/>
-<rect x="410" y="400" width="700" height="170" rx="46" fill="url(#g-tela)"/>
-<rect x="440" y="420" width="320" height="140" rx="40" fill="url(#g-almohadon)"/>
-<rect x="760" y="420" width="320" height="140" rx="40" fill="url(#g-almohadon)"/>
-<rect x="420" y="560" width="340" height="66" rx="26" fill="url(#g-almohadon)"/>
-<rect x="760" y="560" width="340" height="66" rx="26" fill="url(#g-almohadon)"/>
-<rect x="330" y="470" width="110" height="200" rx="40" fill="url(#g-tela)"/>
-<rect x="1080" y="470" width="110" height="200" rx="40" fill="url(#g-tela)"/>
-<rect x="470" y="440" width="110" height="90" rx="30" fill="url(#g-terciopelo-luz)" transform="rotate(-8 525 485)"/>
-<path d="M390 668l-8 26M1130 668l8 26" stroke="#2A2622" stroke-width="12" stroke-linecap="round"/>
-</g>
-<ellipse cx="760" cy="782" rx="190" ry="34" fill="#2A1C10" opacity=".3" filter="url(#blur-sombra)"/>
-<ellipse cx="760" cy="720" rx="200" ry="36" fill="url(#g-nogal)"/>
-<ellipse cx="760" cy="712" rx="200" ry="36" fill="url(#g-roble)"/>
-<path d="M630 730v48M890 730v48M760 744v40" stroke="#4A301E" stroke-width="12" stroke-linecap="round"/>
-<rect x="700" y="676" width="70" height="20" rx="4" fill="#F4EFE7"/>
-<ellipse cx="830" cy="696" rx="26" ry="8" fill="#5B1F2B"/>
-<ellipse cx="1360" cy="752" rx="150" ry="22" fill="#2A1C10" opacity=".35" filter="url(#blur-sombra)"/>
-<g>
-<rect x="1240" y="610" width="240" height="110" rx="30" fill="url(#g-terciopelo)"/>
-<path d="M1250 620c0-120 60-190 110-190s110 70 110 190z" fill="url(#g-terciopelo-luz)"/>
-<rect x="1262" y="620" width="196" height="54" rx="22" fill="url(#g-terciopelo-luz)"/>
-<path d="M1262 718l-14 36M1458 718l14 36" stroke="#2A2622" stroke-width="10" stroke-linecap="round"/>
-</g>
-<circle cx="1550" cy="330" r="180" fill="url(#g-luz)"/>
-<path d="M1550 340v400" stroke="#2A2622" stroke-width="8"/>
-<ellipse cx="1550" cy="744" rx="44" ry="10" fill="#2A2622"/>
-<path d="M1490 345h120l-26-110h-68z" fill="url(#g-lino)"/>
-<path d="M210 700h90l-12 110h-66z" fill="#2A2622"/>
-<g fill="#4F6B4A"><path d="M255 700c-40-60-70-150-30-230 10 90 30 150 40 230z"/><path d="M255 700c30-80 90-140 160-150-60 50-100 100-150 150z"/><path d="M255 700c-60-30-120-90-130-170 50 60 100 110 140 160z"/></g>
-<g fill="#6B8A63"><path d="M258 700c10-80 0-170-40-250 60 70 70 160 46 250z"/></g>
-</svg>`;
+// Íconos de línea del inicio (categorías, servicios y rasgos)
+const ICONO_CASA = {
+ "living": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 14v-3a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v3\"/><rect x=\"3\" y=\"14\" width=\"26\" height=\"8\" rx=\"2\"/><path d=\"M6 22v3M26 22v3M11 14v-2h10v2\"/></g></svg>",
+ "dormitorio": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 24V9M4 18h24v6M28 24v-6a4 4 0 0 0-4-4H14v4\"/><rect x=\"6\" y=\"13\" width=\"6\" height=\"5\" rx=\"2\"/></g></svg>",
+ "cocina": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"14\" height=\"26\" rx=\"2\"/><path d=\"M9 12h14M12 6v3M12 15v6\"/></g></svg>",
+ "lavadero": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"3\" width=\"20\" height=\"26\" rx=\"2\"/><path d=\"M6 9h20\"/><circle cx=\"16\" cy=\"19\" r=\"6\"/><circle cx=\"10\" cy=\"6\" r=\".6\"/></g></svg>",
+ "tecno": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"26\" height=\"16\" rx=\"2\"/><path d=\"M11 27h10M16 22v5\"/></g></svg>",
+ "oficina": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 14h24M7 14v12M25 14v12M18 14v6h7\"/><rect x=\"9\" y=\"5\" width=\"11\" height=\"7\" rx=\"1\"/></g></svg>",
+ "envio": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9h16v12H3zM19 13h5l4 4v4h-9\"/><circle cx=\"8\" cy=\"23\" r=\"2.5\"/><circle cx=\"23\" cy=\"23\" r=\"2.5\"/></g></svg>",
+ "armado": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 4a6 6 0 0 0-5 8L5 22a2.5 2.5 0 0 0 4 4l10-10a6 6 0 0 0 8-5l-4 1-3-3z\"/></g></svg>",
+ "cuotas": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"26\" height=\"18\" rx=\"3\"/><path d=\"M3 13h26M8 20h6\"/></g></svg>",
+ "garantia": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3l11 4v8c0 7-5 12-11 14-6-2-11-7-11-14V7z\"/><path d=\"M11 16l4 4 7-8\"/></g></svg>",
+ "diamante": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5h14l5 7-12 15L4 12z\"/><path d=\"M4 12h24M12 5l-2 7 6 15 6-15-2-7\"/></g></svg>",
+ "persona": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"16\" cy=\"11\" r=\"5\"/><path d=\"M6 27c1.5-5 5.5-8 10-8s8.5 3 10 8\"/></g></svg>",
+ "marca": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 15L16 4l12 11v13H4z\"/><path d=\"M12 28v-8h8v8\"/></g></svg>",
+ "sonrisa": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"16\" cy=\"16\" r=\"12\"/><path d=\"M11 19a6 6 0 0 0 10 0M12 13h.01M20 13h.01\"/></g></svg>"
+};
 
 function finDelDia() {
   const fin = new Date(); fin.setHours(23, 59, 59, 999);
@@ -91,6 +56,23 @@ function combo(cb) {
   </article>`;
 }
 
+// Accesos rápidos de la tira de categorías: ícono, nombre, enlace y tono
+const ACCESOS = [
+  { ico: "living", nombre: "Living", href: "#/catalogo/muebles/sofas", tono: "verde" },
+  { ico: "dormitorio", nombre: "Dormitorio", href: "#/catalogo/muebles/camas", tono: "madera" },
+  { ico: "cocina", nombre: "Cocina", href: "#/catalogo/electro/heladeras", tono: "oxido" },
+  { ico: "lavadero", nombre: "Lavadero", href: "#/catalogo/electro/lavarropas", tono: "azul" },
+  { ico: "tecno", nombre: "Tecnología", href: "#/catalogo/tecno", tono: "ambar" },
+  { ico: "oficina", nombre: "Oficina", href: "#/catalogo/muebles/escritorios", tono: "madera" },
+];
+
+// Fotos de ambientes (Unsplash, licencia libre) que llevan a cada sección del catálogo
+const IDEAS = [
+  { nombre: "Living", texto: "Sofás y sillones", href: "#/catalogo/muebles/sofas", foto: "ambiente-living.jpg", alt: "Living con sofá rosado y mesa de piedra a la luz de la tarde" },
+  { nombre: "Dormitorio", texto: "Camas y colchones", href: "#/catalogo/muebles/camas", foto: "ambiente-dormitorio.jpg", alt: "Dormitorio con cama de madera, almohadones rayados y pared de madera" },
+  { nombre: "Cocina", texto: "Heladeras, cocinas y más", href: "#/catalogo/electro", foto: "ambiente-cocina.jpg", alt: "Cocina de madera clara con mesada gris y ventanal" },
+];
+
 Paginas.inicio = () => {
   const cfg = Tienda.config();
   const prods = Tienda.productos();
@@ -100,7 +82,8 @@ Paginas.inicio = () => {
   const vistos = Tienda.vistos().map((id) => Tienda.producto(id)).filter(Boolean);
   const catsVistas = [...new Set(vistos.map((p) => p.cat))];
   const recomendados = prods.filter((p) => catsVistas.includes(p.cat) && !vistos.slice(0, 3).some((v) => v.id === p.id)).slice(0, 8);
-  const fondo = cfg.banner.imagen ? `<img class="hero__img" src="${esc(cfg.banner.imagen)}" alt="">` : ESCENA_LIVING;
+  const fondo = cfg.banner.imagen ? `<img class="hero__img" src="${esc(cfg.banner.imagen)}" alt="">` : `${ESCENAS.hero}<img class="hero__img hero__img--foto" src="img/ambientes/portada-living.jpg" alt="Living luminoso con sofá claro, sillón, puf y espejos de ratán" fetchpriority="high">`;
+  const maxOff = ofertas.length ? Math.max(...ofertas.map((p) => Tienda.descuento(p))) : 0;
 
   return {
     titulo: "Muebles, electrodomésticos y tecnología",
@@ -109,25 +92,41 @@ Paginas.inicio = () => {
       <div class="hero__fondo">${fondo}</div>
       <div class="wrap hero__in">
         <div class="hero__caja">
-          <p class="eyebrow">Nueva temporada</p>
+          <p class="eyebrow hero__eyebrow">Muebles y electrodomésticos</p>
           <h1>${esc(cfg.banner.titulo)}</h1>
+          <p class="hero__lema">Cómoda. Moderna. Para todos los días.</p>
           <p class="hero__txt">${esc(cfg.banner.texto)}</p>
           <div class="hero__btns">
-            <a class="btn btn--ink btn--lg" href="#/catalogo">Ver productos</a>
+            <a class="btn btn--ink btn--lg" href="#/catalogo">Ver el catálogo ${ICONO.flecha}</a>
             <a class="btn btn--light btn--lg" href="#/ofertas">Ver ofertas</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="beneficios wrap" aria-label="Beneficios">
-      <div>${ICONO.camion}<p><b>Envío gratis</b><span>En CABA y GBA desde ${fmt(cfg.envioGratisDesde)}</span></p></div>
-      <div>${ICONO.tarjeta}<p><b>${cfg.cuotas} cuotas sin interés</b><span>Con bancos seleccionados</span></p></div>
-      <div>${ICONO.escudo}<p><b>Garantía oficial</b><span>En todos los productos</span></p></div>
-      <div>${ICONO.cambio}<p><b>30 días para cambiar</b><span>Sin preguntas</span></p></div>
+    <div class="wrap accesos-wrap">
+      <nav class="accesos" aria-label="Ambientes">
+        ${ACCESOS.map((x) => `<a class="acceso" href="${x.href}"><span class="tono tono--${x.tono}">${ICONO_CASA[x.ico]}</span><b>${x.nombre}</b></a>`).join("")}
+      </nav>
+    </div>
+
+    <section class="sec wrap" aria-labelledby="t-vendidos">
+      <div class="sec__head"><h2 id="t-vendidos">Productos destacados</h2><a class="link-flecha" href="#/catalogo?orden=vendidos">Ver todos los productos ${ICONO.flecha}</a></div>
+      ${filaProductos(vendidos)}
     </section>
 
-    <section class="sec wrap" aria-labelledby="t-cats">
+    <section class="sec wrap sec--sin-arriba" aria-labelledby="t-ideas">
+      <div class="sec__head"><h2 id="t-ideas">Ideas para cada ambiente</h2></div>
+      <div class="ideas">
+        ${IDEAS.map((x) => `<a class="idea" href="${x.href}">
+          <img src="img/ambientes/${x.foto}" alt="${esc(x.alt)}" loading="lazy">
+          <span class="idea__txt"><b>${x.nombre}</b><span>${x.texto} ${ICONO.flecha}</span></span>
+        </a>`).join("")}
+      </div>
+      <p class="creditos">Fotos de ambientes de Spacejoy, Clay Banks, Tim Schmidbauer y João Emanuel en Unsplash.</p>
+    </section>
+
+    <section class="sec wrap sec--sin-arriba" aria-labelledby="t-cats">
       <div class="sec__head"><h2 id="t-cats">¿Qué estás buscando?</h2></div>
       ${GRUPOS.map((g) => `<div class="cats-grupo">
         <div class="cats-grupo__head"><h3>${esc(g.nombre)}</h3><a href="#/catalogo/${g.id}">Ver todo ${ICONO.flecha}</a></div>
@@ -135,15 +134,54 @@ Paginas.inicio = () => {
       </div>`).join("")}
     </section>
 
-    <section class="sec sec--gris" aria-labelledby="t-ofertas">
-      <div class="wrap">
-        <div class="sec__head">
-          <div><p class="eyebrow eyebrow--vino">Ofertas por tiempo limitado</p><h2 id="t-ofertas">Terminan hoy</h2></div>
-          <div class="reloj" aria-label="Tiempo restante"><span>Quedan</span><b data-reloj>${finDelDia()}</b></div>
+    <section class="sobre" aria-labelledby="t-sobre">
+      <div class="wrap sobre__in">
+        <div class="sobre__img">${ESCENAS.sobre}<img src="img/ambientes/sobre-living.jpg" alt="Living con sofá blanco, sillón de pana y mesas de madera junto a un ventanal" loading="lazy"></div>
+        <div class="sobre__txt">
+          <p class="sobre__marca">Sobre Morada</p>
+          <h2 id="t-sobre">Todo para tu casa, en un solo lugar</h2>
+          <p>Elegimos muebles cómodos y que duran, y electrodomésticos que gastan poco. Te asesoramos para que todo combine y entre en tu casa.</p>
+          <a class="btn btn--ink" href="#/contacto">Escribinos ${ICONO.flecha}</a>
         </div>
-        ${filaProductos(ofertas)}
-        <div class="sec__mas"><a class="btn btn--ghost" href="#/ofertas">Ver todas las ofertas</a></div>
+        <ul class="rasgos">
+          <li><span class="tono tono--madera">${ICONO_CASA.diamante}</span>Calidad garantizada</li>
+          <li><span class="tono tono--verde">${ICONO_CASA.persona}</span>Atención personalizada</li>
+          <li><span class="tono tono--oxido">${ICONO_CASA.marca}</span>Marcas oficiales</li>
+          <li><span class="tono tono--ambar">${ICONO_CASA.sonrisa}</span>30 días para cambiar</li>
+        </ul>
       </div>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="t-serv">
+      <div class="sec__head"><h2 id="t-serv">Nuestros servicios</h2></div>
+      <div class="servicios">
+        <div class="servicio servicio--verde"><span>${ICONO_CASA.envio}</span><p><b>Envío a domicilio</b>Gratis en CABA y GBA desde ${fmt(cfg.envioGratisDesde)}</p></div>
+        <div class="servicio servicio--madera"><span>${ICONO_CASA.armado}</span><p><b>Armado e instalación</b>Lo dejamos listo para usar</p></div>
+        <div class="servicio servicio--ambar"><span>${ICONO_CASA.cuotas}</span><p><b>${cfg.cuotas} cuotas sin interés</b>Con bancos seleccionados</p></div>
+        <div class="servicio servicio--oxido"><span>${ICONO_CASA.garantia}</span><p><b>Garantía oficial</b>En todos los productos</p></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="t-oferta">
+      <div class="oferta">
+        <div class="oferta__txt">
+          <p class="eyebrow eyebrow--claro">Oferta especial</p>
+          <h2 id="t-oferta">${maxOff ? `Hasta ${maxOff}% OFF` : "Ofertas de la semana"}</h2>
+          <p>En productos seleccionados de toda la tienda</p>
+          <div class="oferta__chips"><a href="#/catalogo/electro/heladeras">Heladeras</a><a href="#/catalogo/electro/lavarropas">Lavarropas</a><a href="#/catalogo/muebles/sofas">Sofás</a><a href="#/catalogo/electro/televisores">Televisores</a></div>
+          <a class="btn btn--ink" href="#/ofertas">Ver ofertas ${ICONO.flecha}</a>
+        </div>
+        <div class="oferta__img">${ESCENAS.oferta}</div>
+      </div>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="t-ofertas">
+      <div class="sec__head">
+        <h2 id="t-ofertas">Terminan hoy</h2>
+        <div class="reloj" aria-label="Tiempo restante"><span>Quedan</span><b data-reloj>${finDelDia()}</b></div>
+      </div>
+      ${filaProductos(ofertas)}
+      <div class="sec__mas"><a class="btn btn--ghost" href="#/ofertas">Ver todas las ofertas</a></div>
     </section>
 
     <section class="bancos wrap" aria-label="Promociones bancarias">
@@ -151,29 +189,12 @@ Paginas.inicio = () => {
     </section>
 
     <section class="sec wrap" aria-labelledby="t-combos">
-      <div class="sec__head"><div><p class="eyebrow">Combos</p><h2 id="t-combos">Equipá un ambiente entero</h2></div></div>
+      <div class="sec__head"><h2 id="t-combos">Equipá un ambiente entero</h2></div>
       <div class="combos">${Tienda.combos().map(combo).join("")}</div>
     </section>
 
-    <section class="banda">
-      <div class="wrap banda__in">
-        <div>
-          <p class="eyebrow eyebrow--claro">Cocina equipada</p>
-          <h2>Electrodomésticos con garantía oficial e instalación</h2>
-          <p>Heladeras, cocinas y lavarropas de marcas líderes, con entrega en 72 horas en CABA y GBA.</p>
-          <a class="btn btn--light" href="#/catalogo/electro">Ver electrodomésticos</a>
-        </div>
-        <div class="banda__arts">${arte("heladera", "40 0 120 185")}${arte("cocina", "30 30 140 150")}${arte("lavarropas", "38 6 124 172")}</div>
-      </div>
-    </section>
-
-    <section class="sec wrap" aria-labelledby="t-vendidos">
-      <div class="sec__head"><div><p class="eyebrow">Lo que más se lleva</p><h2 id="t-vendidos">Más vendidos</h2></div><a class="link-flecha" href="#/catalogo?orden=vendidos">Ver más ${ICONO.flecha}</a></div>
-      ${filaProductos(vendidos)}
-    </section>
-
     ${recomendados.length ? `<section class="sec wrap" aria-labelledby="t-reco">
-      <div class="sec__head"><div><p class="eyebrow">Según lo que miraste</p><h2 id="t-reco">Recomendados para vos</h2></div></div>
+      <div class="sec__head"><h2 id="t-reco">Recomendados para vos</h2></div>
       ${filaProductos(recomendados)}
     </section>` : ""}
     `,
